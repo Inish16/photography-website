@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Print — Elara Novak</title>
+<meta name="description" content="Print detail and edition information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<style>
+  html, body { background: #0a0a0c; overflow-x: hidden; }
+  body { user-select: text; }
+
+  .print-page {
+    padding: 110px 48px 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .print-crumbs {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 48px;
+  }
+  .print-crumbs a {
+    color: var(--fg-faint); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .print-crumbs a:hover { color: var(--fg); }
+  .print-crumbs .crumb-sep { color: rgba(250,250,250,0.2); }
+  .print-crumbs .crumb-current { color: var(--fg); }
+
+  /* Hero split layout */
+  .print-hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 64px;
+    margin-bottom: 120px;
+    align-items: start;
+  }
+  .print-hero-img {
+    position: relative;
+    background: var(--bg-2);
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+  .print-hero-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .print-hero-img:hover img { transform: scale(1.03); }
+  .print-hero-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 80px rgba(0,0,0,0.3);
+  }
+  .print-frame-corner {
+    position: absolute;
+    width: 28px; height: 28px;
+    border-color: rgba(250,250,250,0.5);
+    border-style: solid; border-width: 0;
+    pointer-events: none; z-index: 2;
+  }
+  .print-frame-corner.tl { top: 16px; left: 16px; border-top-width: 0.5px; border-left-width: 0.5px; }
+  .print-frame-corner.tr { top: 16px; right: 16px; border-top-width: 0.5px; border-right-width: 0.5px; }
+  .print-frame-corner.bl { bottom: 16px; left: 16px; border-bottom-width: 0.5px; border-left-width: 0.5px; }
+  .print-frame-corner.br { bottom: 16px; right: 16px; border-bottom-width: 0.5px; border-right-width: 0.5px; }
+
+  .print-detail {
+    position: sticky; top: 110px;
+    display: flex; flex-direction: column;
+    padding-top: 8px;
+  }
+  .print-series-tag {
+    font-size: 10px; letter-spacing: 3.5px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .series-tag-link {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 0.5px solid rgba(212,163,115,0.4);
+    padding-bottom: 1px;
+    transition: border-color 0.3s ease;
+  }
+  .series-tag-link:hover { border-bottom-color: var(--accent); }
+  a.col-name {
+    text-decoration: none; color: var(--fg); display: block;
+    transition: color 0.3s;
+  }
+  a.col-name:hover { color: var(--accent); }
+  .col-link {
+    display: inline-block; margin-top: 18px;
+    font-family: var(--font-sans); font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); text-decoration: none;
+    border-bottom: 0.5px solid rgba(212,163,115,0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+  .col-link:hover { border-bottom-color: var(--accent); }
+  .related-head-link { color: inherit; text-decoration: none; transition: color 0.3s; }
+  .related-head-link:hover { color: var(--accent); }
+  .print-title {
+    font-family: var(--font-serif);
+    font-size: clamp(48px, 5.5vw, 86px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin-bottom: 28px;
+  }
+  .print-byline {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    line-height: 1.55;
+    color: rgba(250,250,250,0.85);
+    margin-bottom: 40px;
+    max-width: 460px;
+  }
+
+  .print-spec {
+    border-top: 0.5px solid var(--line);
+    padding-top: 28px;
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    row-gap: 16px;
+    column-gap: 24px;
+    margin-bottom: 40px;
+  }
+  .print-spec dt {
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--fg-faint);
+    padding-top: 2px;
+  }
+  .print-spec dd {
+    font-size: 14px; color: var(--fg);
+    line-height: 1.5;
+  }
+
+  .print-edition {
+    background: var(--bg-2);
+    border: 0.5px solid var(--line);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 32px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .print-edition-row {
+    display: flex; justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+  }
+  .print-edition-row span:first-child {
+    color: var(--fg-faint);
+    letter-spacing: 2px; text-transform: uppercase;
+    font-size: 10px;
+  }
+  .print-edition-row span:last-child {
+    color: var(--fg); font-weight: 500;
+  }
+  .print-edition .price {
+    border-top: 0.5px solid var(--line);
+    padding-top: 14px;
+  }
+  .print-edition .price span:last-child {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+  .print-availability {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .print-avail-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #6ec07d;
+  }
+  .print-avail-dot.low { background: #d4a373; }
+  .print-avail-dot.sold { background: #a85a5a; }
+
+  .print-cta {
+    display: flex; gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .print-cta .en-action.primary {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+  .print-cta .en-action.primary:hover {
+    background: rgba(250,250,250,0.9);
+  }
+
+  .print-note {
+    margin-top: 36px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--fg-muted);
+    padding-top: 24px;
+    border-top: 0.5px solid var(--line);
+  }
+
+  /* Series description block */
+  .print-series-block {
+    background: var(--bg-2);
+    border-radius: 4px;
+    padding: 48px 56px;
+    margin-bottom: 80px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .print-series-block .col-eyebrow {
+    font-size: 10px; letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .print-series-block .col-name {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin: 12px 0 12px;
+  }
+  .print-series-block .col-meta {
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--fg-muted);
+  }
+  .print-series-block .col-desc {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.6;
+    color: rgba(250,250,250,0.85);
+  }
+
+  /* Related grid */
+  .print-related-head {
+    display: flex; align-items: end; justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 18px;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .print-related-head h2 {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .print-related-head .count {
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--fg-faint);
+  }
+
+  .print-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 32px;
+    margin-bottom: 96px;
+  }
+  .related-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex; flex-direction: column;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .related-card:hover { transform: translateY(-6px); }
+  .related-card .img-wrap {
+    aspect-ratio: 4/5;
+    background-color: var(--bg-2);
+    background-size: cover;
+    background-position: center;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    transition: filter 0.4s ease;
+  }
+  .related-card:hover .img-wrap {
+    filter: brightness(1.08);
+  }
+  .related-card .img-wrap::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,12,0.4), transparent 40%);
+  }
+  .related-card .img-wrap.current {
+    outline: 0.5px solid var(--fg);
+    outline-offset: 6px;
+  }
+  .related-info {
+    display: flex; flex-direction: column;
+    gap: 4px;
+  }
+  .related-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .related-meta {
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+
+  .print-nav-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center;
+    padding: 32px 0;
+    border-top: 0.5px solid var(--line);
+  }
+  .print-nav-arrow {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .print-nav-arrow:hover { color: var(--fg); }
+  .print-nav-arrow i { font-size: 16px; }
+  .print-nav-arrow .label {
+    display: flex; flex-direction: column;
+  }
+  .print-nav-arrow .label .name {
+    font-family: var(--font-serif);
+    font-size: 16px; color: var(--fg);
+    text-transform: none; letter-spacing: 0;
+    margin-top: 2px;
+  }
+  .print-nav-arrow.next { text-align: right; }
+  .print-nav-arrow.next .label { align-items: flex-end; }
+
+  .print-loader {
+    position: fixed; inset: 0; z-index: 100;
+    background: #0a0a0c;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease;
+    font-size: 10px; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--fg-muted);
+  }
+  .print-loader.hidden { opacity: 0; pointer-events: none; }
+
+  /* Error state */
+  .print-empty {
+    padding: 80px 0;
+    text-align: center;
+  }
+  .print-empty h1 {
+    font-family: var(--font-serif);
+    font-size: 56px; font-weight: 400;
+    margin-bottom: 16px;
+  }
+  .print-empty p { color: var(--fg-muted); margin-bottom: 32px; }
+
+  @media (max-width: 900px) {
+    .print-page { padding: 90px 24px 60px; }
+    .print-hero { grid-template-columns: 1fr; gap: 40px; margin-bottom: 64px; }
+    .print-detail { position: static; }
+    .print-series-block { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; }
+    .print-related-head h2 { font-size: 24px; }
+    .print-title { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-loader" id="print-loader">Loading print</div>
+
+<header class="en-header">
+  <a href="index.html" class="en-brand">
+    <div class="en-mark">EN</div>
+    <div class="en-wordmark">Elara&nbsp;&nbsp;Novak</div>
+  </a>
+  <nav class="en-nav">
+    <a href="index.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="print-page" id="print-root">
+  <!-- Populated by print.js -->
+</main>
+
+<script src="data.js"></script>
+<script src="print.js"></script>
+<script src="motion.js" defer></script>
+</body>
+</html>

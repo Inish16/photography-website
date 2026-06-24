@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elara Novak — Photography</title>
+<meta name="description" content="Selected photographs by Elara Novak — landscape, portrait, and architecture, 2014–2024.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  body { user-select: none; }
+
+  .hero {
+    position: fixed; inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 100px 56px 180px;
+    gap: 32px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(212,163,115,0.04), transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(120,88,168,0.05), transparent 70%),
+      var(--bg);
+    z-index: 0;
+  }
+
+  /* Giant magazine number bleeding off the edge */
+  .big-num {
+    position: absolute;
+    font-family: var(--font-serif);
+    font-size: 78vh;
+    line-height: 0.85;
+    font-weight: 400;
+    color: rgba(250,250,250,0.035);
+    left: -2vw; bottom: -8vh;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2,0.8,0.2,1);
+    will-change: transform, opacity;
+  }
+
+  /* Left text column */
+  .hero-text {
+    position: relative; z-index: 3;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 0 16px 0 0;
+    max-width: 580px;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 28px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 32px; height: 0.5px;
+    background: var(--fg-faint);
+    vertical-align: middle;
+    margin-right: 16px;
+  }
+  .eyebrow-link {
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 0.5px solid rgba(250,250,250,0.3);
+    padding-bottom: 1px;
+    transition: border-color 0.3s ease;
+  }
+  .eyebrow-link:hover { border-bottom-color: var(--fg); }
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(56px, 8.2vw, 132px);
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    margin-bottom: 36px;
+    perspective: 1000px;
+    min-height: 1.2em;
+  }
+  .k-word {
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1.05;
+    padding-bottom: 0.08em;
+  }
+  .k-char {
+    display: inline-block;
+    transition: opacity 0.55s cubic-bezier(0.2,0.8,0.2,1), transform 0.7s cubic-bezier(0.2,0.8,0.2,1);
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+  .k-space { display: inline-block; }
+
+  .hero-byline {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--fg-muted);
+    max-width: 420px;
+    margin-bottom: 40px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .hero-row {
+    display: flex; align-items: center; gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-meta {
+    font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  /* Right photo column */
+  .hero-photo {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-photo canvas {
+    display: block;
+    width: 100%; height: 100%;
+    cursor: grab;
+    touch-action: none;
+  }
+  .hero-photo:active canvas { cursor: grabbing; }
+
+  /* Editorial corner ornaments */
+  .corner {
+    position: absolute;
+    width: 32px; height: 32px;
+    border-color: rgba(250,250,250,0.35);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .corner.tl { top: 12%; left: 4%; border-top-width: 0.5px; border-left-width: 0.5px; }
+  .corner.tr { top: 12%; right: 4%; border-top-width: 0.5px; border-right-width: 0.5px; }
+  .corner.bl { bottom: 12%; left: 4%; border-bottom-width: 0.5px; border-left-width: 0.5px; }
+  .corner.br { bottom: 12%; right: 4%; border-bottom-width: 0.5px; border-right-width: 0.5px; }
+
+  /* Photo overlay label (top of photo column) */
+  .photo-tag {
+    position: absolute; top: 7%; left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    display: flex; align-items: center; gap: 12px;
+    pointer-events: none;
+  }
+  .photo-tag::before, .photo-tag::after {
+    content: ''; display: block;
+    width: 24px; height: 0.5px;
+    background: rgba(250,250,250,0.25);
+  }
+
+  /* Bottom control bar */
+  .hero-controls {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    z-index: 20;
+    padding: 20px 56px 32px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 48px;
+    background: linear-gradient(to top, rgba(10,10,12,0.85), transparent);
+  }
+  .hero-nav {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .nav-btn {
+    width: 44px; height: 44px;
+    background: transparent;
+    border: 0.5px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--fg);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .nav-btn:hover { background: rgba(250,250,250,0.1); border-color: var(--fg); transform: scale(1.05); }
+  .nav-btn i { font-size: 18px; }
+  .nav-counter {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    display: flex; align-items: baseline; gap: 6px;
+    margin: 0 4px;
+    line-height: 1;
+  }
+  .nav-counter .sep, .nav-counter .tot {
+    color: var(--fg-faint); font-size: 16px;
+  }
+
+  .strip-wrap { display: flex; flex-direction: column; gap: 14px; padding-bottom: 4px; }
+  .progress-bar {
+    height: 1px;
+    background: rgba(250,250,250,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--fg);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .thumbs {
+    display: flex; gap: 6px;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .thumb {
+    width: 32px; height: 46px;
+    background-color: var(--bg-2);
+    background-size: cover;
+    background-position: center;
+    border: none; border-radius: 2px;
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.2,0.8,0.2,1);
+    opacity: 0.45;
+    filter: grayscale(0.6);
+  }
+  .thumb:hover {
+    opacity: 0.85; transform: translateY(-4px); filter: grayscale(0);
+  }
+  .thumb.active {
+    opacity: 1;
+    width: 52px; height: 72px;
+    filter: grayscale(0);
+    box-shadow: 0 0 0 0.5px var(--fg), 0 0 0 4px rgba(250,250,250,0.06);
+  }
+
+  .hero-hint {
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    text-align: right;
+    display: flex; align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    transition: opacity 0.8s ease;
+    line-height: 1.6;
+  }
+  .hero-hint .keys {
+    display: flex; gap: 4px;
+  }
+  .hero-hint .k {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px;
+    border: 0.5px solid var(--line);
+    border-radius: 4px; font-size: 11px;
+  }
+
+  /* Loader */
+  .en-loader {
+    position: fixed; inset: 0; z-index: 100;
+    background: #0a0a0c;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 20px;
+    transition: opacity 1s ease;
+  }
+  .en-loader.hidden { opacity: 0; pointer-events: none; }
+  .en-loader-bar { width: 140px; height: 1px; background: rgba(250,250,250,0.15); overflow: hidden; }
+  .en-loader-fill { height: 100%; background: #fafafa; transform-origin: left; animation: loadbar 1.2s ease-in-out infinite; }
+  @keyframes loadbar { 0% { transform: scaleX(0); transform-origin: left; } 50% { transform: scaleX(1); transform-origin: left; } 51% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+  .en-loader-text { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: rgba(250,250,250,0.6); }
+
+  /* Grain */
+  .grain {
+    position: fixed; inset: 0; pointer-events: none;
+    z-index: 15; opacity: 0.04; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      padding: 80px 24px 240px;
+      gap: 24px;
+    }
+    .hero-text { padding: 0; max-width: 100%; justify-content: flex-start; }
+    .hero-title { font-size: clamp(44px, 12vw, 72px); margin-bottom: 20px; }
+    .hero-byline { font-size: 14px; margin-bottom: 24px; }
+    .big-num { font-size: 50vh; }
+    .hero-controls {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 16px 20px 24px;
+    }
+    .hero-hint { display: none; }
+    .hero-nav { justify-content: center; }
+    .corner { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="en-loader" id="en-loader">
+  <div class="en-loader-bar"><div class="en-loader-fill"></div></div>
+  <div class="en-loader-text">Curating the gallery</div>
+</div>
+
+<div class="grain"></div>
+
+<header class="en-header">
+  <a href="index.html" class="en-brand">
+    <div class="en-mark">EN</div>
+    <div class="en-wordmark">Elara&nbsp;&nbsp;Novak</div>
+  </a>
+  <nav class="en-nav">
+    <a href="index.html" class="active">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="big-num" id="big-num">01</div>
+
+  <section class="hero-text">
+    <div class="hero-eyebrow" id="hero-eyebrow">Series — Liminal · 01 / 08</div>
+    <h1 class="hero-title" id="hero-title">Whispers of dawn</h1>
+    <p class="hero-byline" id="hero-byline">Captured at first light along the southern coast, where the basalt meets a thin, breathing sky.</p>
+    <div class="hero-row">
+      <button class="en-action" id="hero-action"><i class="ti ti-eye"></i> View print</button>
+      <div class="hero-meta" id="hero-meta">Iceland · 35mm · 2024</div>
+    </div>
+  </section>
+
+  <section class="hero-photo">
+    <div class="photo-tag">Selected work</div>
+    <canvas id="hero-canvas"></canvas>
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+  </section>
+</main>
+
+<footer class="hero-controls">
+  <div class="hero-nav">
+    <button class="nav-btn" id="hero-prev" aria-label="Previous"><i class="ti ti-arrow-left"></i></button>
+    <div class="nav-counter">
+      <span id="hero-cur">01</span><span class="sep">/</span><span class="tot">08</span>
+    </div>
+    <button class="nav-btn" id="hero-next" aria-label="Next"><i class="ti ti-arrow-right"></i></button>
+  </div>
+
+  <div class="strip-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="hero-progress"></div></div>
+    <div class="thumbs" id="hero-thumbs"></div>
+  </div>
+
+  <div class="hero-hint" id="hero-hint">
+    <span>Drag · Scroll · Click</span>
+    <span class="keys"><span class="k">←</span><span class="k">→</span></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script src="gallery.js"></script>
+<script src="motion.js" defer></script>
+</body>
+</html>

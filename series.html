@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series — Elara Novak</title>
+<meta name="description" content="A photographic series by Elara Novak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<style>
+  html, body { background: #0a0a0c; overflow-x: hidden; }
+
+  .ser-page {
+    padding: 110px 48px 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .ser-crumbs {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 48px;
+  }
+  .ser-crumbs a { color: var(--fg-faint); text-decoration: none; transition: color 0.3s; }
+  .ser-crumbs a:hover { color: var(--fg); }
+  .ser-crumbs .crumb-sep { color: rgba(250,250,250,0.2); }
+  .ser-crumbs .crumb-current { color: var(--fg); }
+
+  /* Hero band */
+  .ser-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 96px;
+    align-items: end;
+    position: relative;
+  }
+  .ser-hero-text { position: relative; z-index: 2; }
+  .ser-hero-eyebrow {
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .ser-hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 28px; height: 0.5px;
+    background: var(--accent);
+    vertical-align: middle; margin-right: 14px;
+  }
+  .ser-hero-name {
+    font-family: var(--font-serif);
+    font-size: clamp(72px, 11vw, 168px);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 28px;
+  }
+  .ser-hero-desc {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    line-height: 1.55;
+    color: rgba(250,250,250,0.85);
+    max-width: 540px;
+    margin-bottom: 40px;
+  }
+  .ser-hero-stats {
+    display: flex; gap: 48px;
+    flex-wrap: wrap;
+  }
+  .ser-stat { display: flex; flex-direction: column; gap: 4px; }
+  .ser-stat-label {
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .ser-stat-value {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .ser-hero-img {
+    aspect-ratio: 3/4;
+    background: var(--bg-2);
+    background-size: cover;
+    background-position: center;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transform: translateY(-20px);
+  }
+  .ser-hero-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    box-shadow: inset 0 0 80px rgba(0,0,0,0.35);
+    pointer-events: none;
+  }
+  .ser-hero-tag {
+    position: absolute;
+    bottom: 24px; left: 24px;
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--fg);
+    background: rgba(10,10,12,0.7);
+    backdrop-filter: blur(8px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 0.5px solid rgba(250,250,250,0.2);
+  }
+
+  /* Section header */
+  .ser-section-head {
+    display: flex; align-items: end; justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 0.5px solid var(--line);
+    margin-bottom: 48px;
+  }
+  .ser-section-head h2 {
+    font-family: var(--font-serif);
+    font-size: 32px; font-weight: 400;
+    letter-spacing: -0.02em; line-height: 1;
+  }
+  .ser-section-head .count {
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--fg-faint);
+  }
+
+  /* Editorial print grid — 4 prints arranged contact-sheet style */
+  .ser-prints {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 120px;
+  }
+  .ser-print {
+    text-decoration: none; color: inherit;
+    display: flex; flex-direction: column;
+    gap: 16px;
+    cursor: pointer;
+    transition: transform 0.6s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .ser-print:hover { transform: translateY(-8px); }
+  .ser-print-img {
+    aspect-ratio: 4/5;
+    background-color: var(--bg-2);
+    background-size: cover;
+    background-position: center;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    transition: filter 0.5s ease;
+  }
+  .ser-print:hover .ser-print-img { filter: brightness(1.08); }
+  .ser-print-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,12,0.45), transparent 45%);
+    pointer-events: none;
+  }
+  .ser-print-num {
+    position: absolute;
+    top: 16px; left: 16px;
+    font-family: var(--font-serif);
+    font-size: 28px;
+    color: rgba(250,250,250,0.95);
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .ser-print-overlay {
+    position: absolute;
+    bottom: 16px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    color: var(--fg);
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .ser-print:hover .ser-print-overlay { opacity: 1; transform: translateY(0); }
+  .ser-print-overlay .view {
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    background: rgba(10,10,12,0.7);
+    backdrop-filter: blur(8px);
+    border: 0.5px solid rgba(250,250,250,0.3);
+    border-radius: 999px;
+    padding: 8px 14px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .ser-print-info {
+    display: flex; flex-direction: column;
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .ser-print-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px;
+  }
+  .ser-print-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .ser-print-price {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+  .ser-print-meta {
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--fg-faint);
+  }
+  .ser-print-avail {
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 4px;
+  }
+  .ser-print-avail .dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #6ec07d;
+  }
+  .ser-print-avail .dot.low { background: var(--accent); }
+  .ser-print-avail .dot.sold { background: #a85a5a; }
+
+  /* Make first card span 2 columns for editorial rhythm */
+  .ser-prints > .ser-print:first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .ser-prints > .ser-print:first-child .ser-print-img {
+    aspect-ratio: 16/10;
+  }
+
+  /* Other series carousel */
+  .ser-other-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  .ser-other {
+    text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; gap: 14px;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .ser-other:hover { transform: translateY(-5px); }
+  .ser-other-img {
+    aspect-ratio: 4/5;
+    background-color: var(--bg-2);
+    background-size: cover;
+    background-position: center;
+    border-radius: 2px;
+    transition: filter 0.4s ease;
+    filter: grayscale(0.4);
+  }
+  .ser-other:hover .ser-other-img { filter: grayscale(0); }
+  .ser-other-name {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .ser-other-meta {
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--fg-faint);
+  }
+
+  .ser-loader {
+    position: fixed; inset: 0; z-index: 100;
+    background: #0a0a0c;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease;
+    font-size: 10px; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--fg-muted);
+  }
+  .ser-loader.hidden { opacity: 0; pointer-events: none; }
+
+  .ser-empty {
+    padding: 80px 0;
+    text-align: center;
+  }
+  .ser-empty h1 {
+    font-family: var(--font-serif);
+    font-size: 56px; font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .ser-page { padding: 90px 24px 60px; }
+    .ser-hero { grid-template-columns: 1fr; gap: 40px; margin-bottom: 60px; }
+    .ser-hero-img { transform: none; }
+    .ser-hero-name { font-size: clamp(56px, 14vw, 96px); }
+    .ser-hero-desc { font-size: 17px; }
+    .ser-prints { grid-template-columns: 1fr; gap: 36px; }
+    .ser-prints > .ser-print:first-child { grid-column: span 1; }
+    .ser-prints > .ser-print:first-child .ser-print-img { aspect-ratio: 4/5; }
+    .ser-section-head h2 { font-size: 24px; }
+    .ser-hero-stats { gap: 24px; }
+    .ser-stat-value { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ser-loader" id="ser-loader">Loading series</div>
+
+<header class="en-header">
+  <a href="index.html" class="en-brand">
+    <div class="en-mark">EN</div>
+    <div class="en-wordmark">Elara&nbsp;&nbsp;Novak</div>
+  </a>
+  <nav class="en-nav">
+    <a href="index.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="ser-page" id="ser-root">
+  <!-- Populated by series.js -->
+</main>
+
+<script src="data.js"></script>
+<script src="series.js"></script>
+<script src="motion.js" defer></script>
+</body>
+</html>

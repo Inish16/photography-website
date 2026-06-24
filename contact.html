@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Elara Novak</title>
+<meta name="description" content="Inquire about commissions, prints, or licensing — Elara Novak Photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+
+<header class="en-header">
+  <a href="index.html" class="en-brand">
+    <div class="en-mark">EN</div>
+    <div class="en-wordmark">Elara&nbsp;&nbsp;Novak</div>
+  </a>
+  <nav class="en-nav">
+    <a href="index.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+</header>
+
+<main class="en-page">
+  <div class="en-page-eyebrow" data-reveal>Contact — Inquiries</div>
+  <h1 class="en-page-title" data-reveal data-reveal-delay="1">Let's begin<br>a conversation.</h1>
+
+  <p class="en-page-lede" data-reveal data-reveal-delay="2">
+    Commissions, gallery acquisitions, editorial assignments, and print sales — all handled directly. I reply to every message personally, usually within three working days.
+  </p>
+
+  <div id="inquiry-context-slot"></div>
+
+  <section class="en-contact-grid" data-reveal>
+    <form class="en-form" id="en-form" novalidate>
+      <div class="en-field">
+        <label class="en-label" for="f-name">Your name</label>
+        <input class="en-input" id="f-name" name="name" type="text" required autocomplete="name">
+      </div>
+      <div class="en-field">
+        <label class="en-label" for="f-email">Email address</label>
+        <input class="en-input" id="f-email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="en-field">
+        <label class="en-label" for="f-type">Nature of inquiry</label>
+        <select class="en-select" id="f-type" name="type" required>
+          <option value="">Please choose</option>
+          <option value="commission">Commission · editorial or private</option>
+          <option value="print">Print sale or limited edition</option>
+          <option value="gallery">Gallery or museum acquisition</option>
+          <option value="licensing">Image licensing</option>
+          <option value="press">Press or interview</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="en-field">
+        <label class="en-label" for="f-message">Message</label>
+        <textarea class="en-textarea" id="f-message" name="message" rows="5" required placeholder="Tell me a little about the project, timeline, and where the work might live."></textarea>
+      </div>
+      <button type="submit" class="en-action en-form-submit">
+        <i class="ti ti-send"></i>Send inquiry
+      </button>
+      <div id="f-status" style="font-size: 12px; color: var(--fg-muted); min-height: 18px;"></div>
+    </form>
+
+    <aside class="en-contact-info">
+      <div class="en-info-block">
+        <div class="en-info-label">Direct email</div>
+        <div class="en-info-value"><a href="mailto:studio@elaranovak.com">studio@elaranovak.com</a></div>
+      </div>
+      <div class="en-info-block">
+        <div class="en-info-label">Studio</div>
+        <div class="en-info-value">Grandagarður 14<br>101 Reykjavík, Iceland</div>
+      </div>
+      <div class="en-info-block">
+        <div class="en-info-label">By appointment only</div>
+        <div class="en-info-value" style="font-size: 14px; font-family: var(--font-sans); color: var(--fg-muted); line-height: 1.6;">
+          Visits to the print room can be arranged for serious collectors and curators. Please use the form to request a window.
+        </div>
+      </div>
+      <div class="en-info-block">
+        <div class="en-info-label">Elsewhere</div>
+        <div class="en-info-value" style="font-size: 14px; font-family: var(--font-sans); display: flex; gap: 18px;">
+          <a href="#" aria-label="Instagram"><i class="ti ti-brand-instagram" style="font-size: 22px;"></i></a>
+          <a href="#" aria-label="Are.na"><i class="ti ti-circles-relation" style="font-size: 22px;"></i></a>
+          <a href="#" aria-label="Substack"><i class="ti ti-book-2" style="font-size: 22px;"></i></a>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="en-footnote">
+    Replies sent within three working days. Inquiry data is kept private and never resold.
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script>
+  // ---- Pre-fill when arriving from a "View print" inquiry ----
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const printPath = params.get('print');
+    if (!printPath || !window.EN_DATA || !window.EN_DATA.lookup) return;
+    const entry = window.EN_DATA.lookup[printPath];
+    if (!entry) return;
+
+    const { series, photo } = entry;
+
+    // Pre-fill type and message
+    document.getElementById('f-type').value = 'print';
+    document.getElementById('f-message').value =
+      'I would like to inquire about "' + photo.title + '" — ' +
+      photo.location + ' · ' + photo.year + ' — from the ' + series.name + ' series.\n\n' +
+      'Edition: ' + photo.edition.size + ' prints · ' + photo.edition.dimensions + ' · ' + photo.edition.price + '\n\n';
+
+    // Drop a context banner above the form
+    const slot = document.getElementById('inquiry-context-slot');
+    slot.innerHTML =
+      '<div class="inquiry-context">' +
+        '<div>' +
+          '<span class="ic-label">Regarding</span>' +
+          '<span class="ic-title">' + photo.title + '</span>' +
+          ' <span style="color: var(--fg-faint); font-size: 12px;">— ' + series.name + ' series</span>' +
+        '</div>' +
+        '<a class="ic-link" href="' + window.EN_DATA.print(photo.path) + '">' +
+          '<i class="ti ti-arrow-left"></i> Back to print' +
+        '</a>' +
+      '</div>';
+  })();
+
+  // ---- Mailto fallback ----
+  document.getElementById('en-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const name = f.name.value.trim();
+    const email = f.email.value.trim();
+    const type = f.type.value;
+    const message = f.message.value.trim();
+    const status = document.getElementById('f-status');
+
+    if (!name || !email || !type || !message) {
+      status.textContent = 'Please complete every field before sending.';
+      status.style.color = '#e8a8a8';
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const printPath = params.get('print');
+    const subjectPrefix = printPath ? '[print] ' : '[' + type + '] ';
+    const subject = encodeURIComponent(subjectPrefix + 'inquiry from ' + name);
+    const body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'Type: ' + type + '\n' +
+      (printPath ? 'Print: ' + printPath + '\n' : '') +
+      '\n' + message + '\n\n— Sent from elaranovak.com'
+    );
+    window.location.href = 'mailto:studio@elaranovak.com?subject=' + subject + '&body=' + body;
+    status.textContent = 'Opening your mail client…';
+    status.style.color = 'var(--fg-muted)';
+  });
+</script>
+<script src="motion.js" defer></script>
+</body>
+</html>
